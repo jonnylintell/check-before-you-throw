@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check Before You Throw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a coach's handout, plain and direct, for players and parents
+   IDEA: a ballpark lineup card and chalked infield
+   PICTURE: a phone clip sitting on an infield, with a chalk checklist beside it
+   COLOUR and TYPE: field green ground, clay accent, chalk white; Oswald titles, Inter body
+   LAYOUT: sticky nav, hash pages (home, about, toolkit, pledge), one column forms */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a14);--ink:light-dark(#14211a,#eef3ef);--mute:light-dark(#4d5e54,#a9b9ae);--field:#1f5a3a;--field2:light-dark(#e8f0ea,#16261d);--clay:#c8693a;--line:light-dark(#d6e0d9,#2a3d31);--card:light-dark(#f6f8f6,#14231a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(36px,6vw,54px)}h2{font-size:clamp(28px,4vw,38px)}h3{font-size:22px}
+a{color:inherit}.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--field);color:#fff}
+.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
+.brand{font-family:Oswald,sans-serif;font-size:22px;text-decoration:none;margin-right:auto;letter-spacing:.3px}
+.nav a.tab{text-decoration:none;padding:10px 12px;border-radius:6px;min-height:44px;display:inline-flex;align-items:center}
+.nav a.tab[aria-current=page]{background:rgba(255,255,255,.16)}
+.page{display:none}.page.on{display:block}
+</style>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#home">Check Before You Throw</a>
+    <a class="tab" href="#home">Home</a>
+    <a class="tab" href="#about">About</a>
+    <a class="tab" href="#toolkit">Clip Checker</a>
+    <a class="tab" href="#pledge">Take the Pledge</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+<style>
+.hero{background:var(--field);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:18px;max-width:34em;color:#e4efe7}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:8px;border:2px solid transparent;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.clay{background:var(--clay);color:#fff}.btn.ghost{border-color:#fff;color:#fff;background:transparent}
+.btn.ink{background:var(--field);color:#fff}.btn.line{border-color:var(--line);background:transparent;color:var(--ink)}
+.art svg{width:100%;height:auto;display:block}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.go{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.go:hover{border-color:var(--clay)}.go p{color:var(--mute);margin:0}
+.go b{display:block;font-family:Oswald,sans-serif;font-size:22px;font-weight:600;margin-bottom:6px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.why p{max-width:62ch}
+@media(max-width:760px){.hero .wrap,.why{grid-template-columns:1fr}.three{grid-template-columns:1fr}}
+</style>
+<main>
+<section class="page" id="p-home">
+  <div class="hero band">
+    <div class="wrap">
+      <div>
+        <h1>Check the source before you copy the drill</h1>
+        <p>Young pitchers learn more from TikTok and Instagram than from any coach. Some of that content is great. Some of it is built to go viral, sold by someone with no coaching background, or quietly sponsored. This site helps players, parents, and coaches tell the difference and stay safe when they post.</p>
+        <div class="cta">
+          <a class="btn clay" href="#toolkit">Check a clip now</a>
+          <a class="btn ghost" href="#about">Why this site exists</a>
+        </div>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 520 380">
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c7a4f"/><stop offset="1" stop-color="#17462d"/></linearGradient></defs>
+          <rect x="0" y="0" width="520" height="380" rx="18" fill="url(#g1)"/>
+          <path d="M260 330 L90 170 L260 20 L430 170 Z" fill="#c8693a" opacity=".9"/>
+          <path d="M260 290 L140 175 L260 62 L380 175 Z" fill="#2c7a4f"/>
+          <g fill="#f4efe4"><rect x="252" y="282" width="16" height="16" transform="rotate(45 260 290)"/><rect x="132" y="167" width="14" height="14"/><rect x="253" y="55" width="14" height="14"/><rect x="373" y="167" width="14" height="14"/></g>
+          <circle cx="260" cy="178" r="20" fill="#d9844f"/>
+          <g transform="translate(40 60)">
+            <rect x="6" y="8" width="150" height="270" rx="22" fill="#0c140f" opacity=".35"/>
+            <rect x="0" y="0" width="150" height="270" rx="22" fill="#101713"/>
+            <rect x="10" y="22" width="130" height="200" rx="8" fill="#26352c"/>
+            <circle cx="75" cy="122" r="26" fill="#f4efe4" opacity=".9"/><path d="M68 108 L90 122 L68 136 Z" fill="#101713"/>
+            <rect x="18" y="186" width="70" height="8" rx="4" fill="#c8693a"/><rect x="18" y="200" width="100" height="6" rx="3" fill="#6f8a79"/>
+            <text x="18" y="44" fill="#f4efe4" font-family="Inter,sans-serif" font-size="11">+5 MPH IN 2 WEEKS</text>
+          </g>
+          <g transform="translate(300 214)" font-family="Inter,sans-serif" font-size="14" fill="#f4efe4">
+            <rect x="0" y="0" width="190" height="136" rx="12" fill="#0f2a1b" opacity=".85"/>
+            <text x="16" y="30">✓  Who made it?</text><text x="16" y="58">✓  Are they selling?</text><text x="16" y="86">✓  Real credentials?</text><text x="16" y="114">✓  Does it match Pitch Smart?</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="band"><div class="wrap">
+    <h2>Start here</h2>
+    <div class="three">
+      <a class="go" href="#toolkit"><b>Clip Checker</b><p>Answer six quick questions about any training video or supplement post and get a credibility score.</p></a>
+      <a class="go" href="#about"><b>About this project</b><p>Who built this, why it matters, my action statement, and how to get in touch.</p></a>
+      <a class="go" href="#pledge"><b>Take the Pledge</b><p>Build your own digital citizenship pledge for your team and copy it to share.</p></a>
+    </div>
+  </div></div>
+  <div class="band" style="background:var(--field2)"><div class="wrap why">
+    <div><h2>Why it matters</h2><p>Youth pitchers face real risk of overuse injuries, especially to the elbow. A bad throwing program or an unvetted supplement can make that worse, and the advice that spreads fastest online is not always the advice that is safest.</p></div>
+    <div><h2>Posting is part of it</h2><p>Players are creators too. Highlight videos often show a school name, a team, a jersey number, or a home field. A few small privacy habits keep the attention on the pitch and not on where a 12 year old lives or trains.</p></div>
+  </div></div>
+</section>
+
+<!-- ABOUT -->
+<style>
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.statement{border-left:0;background:var(--field);color:#fff;border-radius:12px;padding:24px;font-size:19px;line-height:1.5}
+.statement small{display:block;font-size:13px;color:#cfe1d5;margin-bottom:6px}
+dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:2px 0 0;color:var(--mute);overflow-wrap:anywhere}
+.blank{color:var(--clay);font-weight:600}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+</style>
+<section class="page" id="p-about">
+  <div class="band"><div class="wrap split">
+    <div>
+      <h1>About this project</h1>
+      <p>Check Before You Throw is a digital citizenship project I built for my digital literacy course at Texas A&amp;M University Texarkana. Its purpose is to share information: it gives youth baseball players, their parents, and volunteer coaches a simple way to judge online training and health content, and a few habits for posting safely.</p>
+      <h2>My personal connection</h2>
+      <p>I pitch in college and I coach youth travel baseball in the summer, including a 13U team where I was the pitching coach. I watched players show up doing velocity drills they found on TikTok and heard parents ask about supplements an influencer was selling. Before this course, I mostly thought of digital literacy as a school topic. Working through the lessons on digital footprints and respectful online engagement made me see that the kids I coach are making real decisions about their bodies based on content nobody taught them to question.</p>
+      <p>It also changed how I think about what I post. A digital footprint is permanent, and the same is true for the young players whose clips end up online. Respectful engagement matters too: when a player shares a bad drill, the goal is to teach them how to check it, not to embarrass them in the comments.</p>
+      <div class="statement"><small>My one sentence action statement</small>I will help the youth players and parents I coach check the source of online training and supplement advice before they act on it, and teach them to protect their privacy when they post.</div>
+    </div>
+    <aside class="card">
+      <h3>Contact and general information</h3>
+      <dl>
+        <dt>Created by</dt><dd>Jonathan Lintell</dd>
+        <dt>School</dt><dd>Texas A&amp;M University Texarkana</dd>
+        <dt>Email</dt><dd><a href="mailto:jonnylintell@gmail.com">jonnylintell@gmail.com</a></dd>
+        <dt>Audience</dt><dd>Youth baseball players ages 8 to 14, their parents, and youth coaches</dd>
+        <dt>Site goal</dt><dd>Share information and encourage safer, smarter use of online sports content</dd>
+      </dl>
+      <p style="margin-top:16px"><a class="btn ink" href="#pledge">Take the pledge</a></p>
+    </aside>
+  </div></div>
+</section>
+
+<!-- TOOLKIT -->
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+.q{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;background:var(--card)}
+.q p{margin:0 0 8px;font-weight:600}
+.yn{display:flex;gap:8px;flex-wrap:wrap}
+.yn label{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.yn input{accent-color:var(--field)}
+.result{position:sticky;top:84px;background:var(--field);color:#fff;border-radius:14px;padding:24px}
+.score{font-family:Oswald,sans-serif;font-size:clamp(48px,8vw,72px);line-height:1}
+.meter{height:12px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;margin:12px 0}
+.meter i{display:block;height:100%;width:0;background:var(--clay);transition:width .3s}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.res a.card{text-decoration:none;display:block}.res a.card span{display:block;color:var(--mute);font-size:14px}
+@media(max-width:760px){.tool,.res{grid-template-columns:1fr}.result{position:static}}
+</style>
+<section class="page" id="p-toolkit">
+  <div class="band"><div class="wrap">
+    <h1>Clip Checker</h1>
+    <p style="max-width:62ch;color:var(--mute)">Found a drill, a throwing program, or a supplement post? Answer these six questions about it. The score is a guide for a conversation with your coach or parent, not a final verdict.</p>
+    <div class="tool">
+      <form id="checker" onsubmit="return false"></form>
+      <div class="result" aria-live="polite">
+        <div style="font-size:14px;color:#cfe1d5">Credibility score</div>
+        <div class="score" id="score">0/6</div>
+        <div class="meter"><i id="bar"></i></div>
+        <h3 id="verdict" style="margin:0 0 6px">Answer the questions</h3>
+        <p id="advice" style="margin:0;color:#e4efe7">Each yes adds a point. Unanswered questions count as no.</p>
+        <p style="margin-top:14px"><button class="btn ghost" type="button" id="reset">Start over</button></p>
+      </div>
+    </div>
+  </div></div>
+  <div class="band" style="background:var(--field2)"><div class="wrap">
+    <h2>Trusted resources</h2>
+    <div class="res">
+      <a class="card" href="https://www.mlb.com/pitch-smart" target="_blank" rel="noopener"><b>Pitch Smart guidelines</b><span>Age based pitch counts and rest days from MLB and USA Baseball</span></a>
+      <a class="card" href="https://www.ftc.gov/business-guidance/resources/disclosures-101-social-media-influencers" target="_blank" rel="noopener"><b>FTC: Disclosures 101 for Social Media Influencers</b><span>What a sponsored post is supposed to tell you</span></a>
+      <a class="card" href="https://ods.od.nih.gov/" target="_blank" rel="noopener"><b>NIH Office of Dietary Supplements</b><span>Fact sheets on what supplements do and their risks</span></a>
+      <a class="card" id="pptLink" href="Mod_4_Digital_Literacy_LintellJonny.pdf" target="_blank" rel="noopener"><b>My Digital Literacy PowerPoint</b><span>View it in your browser (PDF), or <u id="pptx">download the PowerPoint file</u></span></a>
+    </div>
+  </div></div>
+</section>
+
+<!-- PLEDGE -->
+<style>
+.pledge{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+.field{display:block;margin-bottom:14px}.field span{display:block;font-weight:600;margin-bottom:4px}
+.field input,.field select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks input{margin-top:4px;width:20px;height:20px;accent-color:var(--field);flex:none}
+.cardout{background:var(--card);border:2px solid var(--field);border-radius:14px;padding:24px;white-space:pre-wrap;font-size:17px}
+.msg{font-size:14px;color:var(--mute);min-height:1.4em}
+@media(max-width:760px){.pledge{grid-template-columns:1fr}}
+</style>
+<section class="page" id="p-pledge">
+  <div class="band"><div class="wrap">
+    <h1>Take the Pledge</h1>
+    <p style="max-width:62ch;color:var(--mute)">Pick the habits you will commit to and build your own pledge card. Copy it into your team group chat or print it for the dugout. Nothing you type here is saved or sent anywhere.</p>
+    <div class="pledge">
+      <form id="pf" onsubmit="return false">
+        <label class="field"><span>First name or initials</span><input id="pname" maxlength="30" autocomplete="off" placeholder="For example, J.L."></label>
+        <label class="field"><span>I am a</span><select id="prole"><option>player</option><option>parent</option><option>coach</option></select></label>
+        <div class="checks" id="pchecks"></div>
+        <p style="margin-top:16px"><button class="btn ink" type="button" id="build">Build my pledge</button></p>
+      </form>
+      <div>
+        <div class="cardout" id="pout">Your pledge card will appear here.</div>
+        <p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn line" type="button" id="copy">Copy pledge</button></p>
+        <p class="msg" id="pmsg"></p>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<style>
+footer{background:var(--field);color:#dfeae3;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:#fff}
+</style>
+<footer class="band"><div class="wrap">
+  <span>Check Before You Throw · A digital citizenship project by Jonathan Lintell</span>
+  <span><a href="#home">Home</a> · <a href="#about">About</a> · <a href="#toolkit">Clip Checker</a> · <a href="#pledge">Pledge</a></span>
+</div></footer>
+
+<script>
+{
+const pages = ['home','about','toolkit','pledge'];
+function show(){
+  const h = location.hash.slice(1);
+  const id = pages.includes(h) ? h : 'home';
+  pages.forEach(p => document.getElementById('p-' + p).classList.toggle('on', p === id));
+  document.querySelectorAll('.nav a.tab').forEach(a => { if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', show); show();
+
+const qs = [
+  'Can you tell who made it, by full name or organization?',
+  'Does the creator have real coaching, medical, or training credentials?',
+  'If they are selling something or were paid, do they clearly say so?',
+  'Does it fit the Pitch Smart pitch count and rest guidelines for your age?',
+  'Does it avoid promising fast, guaranteed results, like +5 mph in two weeks?',
+  'Would your coach, athletic trainer, or doctor agree with it if you asked?'
+];
+const form = document.getElementById('checker');
+form.innerHTML = qs.map((q, i) => `<div class="q"><p>${i + 1}. ${q}</p><div class="yn"><label><input type="radio" name="q${i}" value="1"> Yes</label><label><input type="radio" name="q${i}" value="0"> No or not sure</label></div></div>`).join('');
+function score(){
+  let s = 0, n = 0;
+  qs.forEach((_, i) => { const v = form.querySelector(`input[name=q${i}]:checked`); if (v) { n++; s += +v.value; } });
+  document.getElementById('score').textContent = s + '/6';
+  document.getElementById('bar').style.width = (s / 6 * 100) + '%';
+  const v = document.getElementById('verdict'), a = document.getElementById('advice');
+  if (!n) { v.textContent = 'Answer the questions'; a.textContent = 'Each yes adds a point. Unanswered questions count as no.'; return; }
+  if (s >= 5) { v.textContent = 'Looks credible'; a.textContent = 'This source checks most boxes. Still run it by your coach before you change your routine.'; }
+  else if (s >= 3) { v.textContent = 'Use with caution'; a.textContent = 'Some red flags. Ask a coach or trainer before you try it, especially anything that adds throwing volume.'; }
+  else { v.textContent = 'Skip it for now'; a.textContent = 'Too many unknowns. Find the same idea from a trusted source like Pitch Smart instead.'; }
+}
+form.addEventListener('change', score);
+document.getElementById('reset').addEventListener('click', () => { form.reset(); score(); });
+
+const habits = [
+  'Check who made a drill or supplement post before I try it',
+  'Ask a coach, trainer, or doctor before adding throwing volume or supplements',
+  'Look for #ad or #sponsored before trusting a product review',
+  'Keep my school, address, and schedule out of highlight videos',
+  'Correct bad advice respectfully instead of mocking anyone in the comments',
+  'Think before I post, because my digital footprint lasts'
+];
+const pc = document.getElementById('pchecks');
+pc.innerHTML = habits.map((h, i) => `<label><input type="checkbox" value="${i}" ${i < 3 ? 'checked' : ''}><span>${h}</span></label>`).join('');
+const out = document.getElementById('pout'), msg = document.getElementById('pmsg');
+document.getElementById('build').addEventListener('click', () => {
+  const name = document.getElementById('pname').value.trim() || 'I';
+  const role = document.getElementById('prole').value;
+  const picked = [...pc.querySelectorAll('input:checked')].map(c => habits[+c.value]);
+  if (!picked.length) { msg.textContent = 'Pick at least one habit first.'; return; }
+  const who = name === 'I' ? 'I' : name;
+  out.textContent = `Check Before You Throw pledge\n\nAs a ${role}, ${who === 'I' ? 'I' : who + ', I'} will:\n` + picked.map(p => '• ' + p).join('\n') + `\n\nSigned: ${who === 'I' ? '________' : who}   Date: ${new Date().toLocaleDateString()}`;
+  msg.textContent = 'Pledge built. Copy it to share with your team.';
+});
+document.getElementById('pptx').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();location.href='Mod_4_Digital_Literacy_LintellJonny.pptx'});
+document.getElementById('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(out.textContent); msg.textContent = 'Copied to your clipboard.'; }
+  catch (e) { msg.textContent = 'Copy was blocked. Select the pledge text and copy it by hand.'; }
+});
+}
+</script>
+</body>
+</html>
